@@ -1,0 +1,38 @@
+<article
+  class="sticker-card"
+  [class.actionable]="showActions"
+  [class.common-card]="rarity === 'COMMON'"
+  [class.minted-card]="sticker.isMinted"
+  [class.mint-success]="highlightMintSuccess"
+  [class.rare-card]="rarity === 'RARE'"
+  [class.epic-card]="rarity === 'EPIC'"
+  [class.selectable]="selectable"
+  [attr.tabindex]="selectable ? 0 : null"
+  [attr.role]="selectable ? 'button' : null"
+  (click)="select()"
+  (keydown.enter)="select()"
+  (keydown.space)="select(); $event.preventDefault()"
+>
+  <div class="image-shell">
+    <img [src]="player?.imageUrl || fallbackImage" [alt]="player?.name || 'Figurinha de jogador'" />
+    @if (sticker.isMinted) {
+      <span class="nft-badge" aria-label="NFT registrado">NFT</span>
+    }
+    <span class="rarity" [class.common]="rarity === 'COMMON'" [class.rare]="rarity === 'RARE'" [class.epic]="rarity === 'EPIC'">
+      {{ rarity | rarityLabel }}
+    </span>
+    <span class="shine"></span>
+  </div>
+
+  <div class="content">
+    <h3>{{ player?.name || 'Jogador misterioso' }}</h3>
+    <p>{{ player?.team || 'Time a confirmar' }}</p>
+    <span class="status" [class.status-owned]="sticker.status === 'OWNED'">{{ sticker.status | statusLabel }}</span>
+  </div>
+
+  @if (showActions) {
+    <div class="actions" (click)="$event.stopPropagation()">
+      <ng-content />
+    </div>
+  }
+</article>

@@ -1,0 +1,71 @@
+<app-page-header
+  title="Abrir pacote"
+  subtitle="Escolha o pacote disponível, abra e revele as figurinhas uma por uma."
+/>
+
+<div class="page-enter">
+@if (!currentUser()) {
+  <section class="empty-state">
+    <h2>Crie um usuário demo primeiro</h2>
+    <p>Você precisa de uma coleção para receber as figurinhas abertas.</p>
+    <a class="btn primary" routerLink="/create-user">Criar usuário demo</a>
+  </section>
+} @else if (isLoading) {
+  <p class="loading">Buscando pacote...</p>
+} @else if (errorMessage) {
+  <p class="feedback error">{{ errorMessage }}</p>
+} @else {
+  <section class="pack-area">
+    @if (selectedUserPack(); as userPack) {
+      <article class="pack-card" [class.opening]="isOpening">
+        <div class="pack-top">
+          <span>Pacote</span>
+          <strong>{{ userPack.pack.stickerCount }} cards</strong>
+        </div>
+        <div class="pack-art">
+          <div class="crest">NS</div>
+          <div class="field-lines"></div>
+        </div>
+        <h2>{{ userPack.pack.name }}</h2>
+        <p>Toque para revelar as figurinhas deste pacote.</p>
+        <button class="btn primary" type="button" (click)="openPack()" [disabled]="isOpening">
+          {{ isOpening ? 'Revelando...' : 'Abrir pacote' }}
+        </button>
+      </article>
+    } @else {
+      <section class="empty-state">
+        <h2>Nenhum pacote fechado</h2>
+        <p>Este usuário não tem pacotes fechados para abrir.</p>
+      </section>
+    }
+
+    <div class="reveal-board">
+      @if (isOpening && revealedStickers().length === 0) {
+        <div class="opening-loader">
+          <span></span>
+          <p>Preparando as figurinhas...</p>
+        </div>
+      }
+
+      <div class="reveal-grid">
+        @for (sticker of revealedStickers(); track sticker.id; let index = $index) {
+          <div
+            class="flip-card revealed"
+            [class.highlight]="isHighlight(sticker)"
+            [style.animation-delay.ms]="index * 70"
+          >
+            <app-sticker-card [sticker]="sticker" [player]="playerFor(sticker)" />
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  @if (hasOpened) {
+    <div class="after-actions">
+      <a class="btn primary" routerLink="/album">Ir para álbum</a>
+      <a class="btn secondary" routerLink="/stickers">Ver minhas figurinhas</a>
+    </div>
+  }
+}
+</div>

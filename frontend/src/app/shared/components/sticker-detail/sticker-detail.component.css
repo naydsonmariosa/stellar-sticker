@@ -1,0 +1,188 @@
+.modal-backdrop {
+  align-items: center;
+  animation: fadeIn 180ms ease both;
+  background: rgba(2, 6, 23, 0.76);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 20px;
+  position: fixed;
+  z-index: 30;
+}
+
+.modal {
+  background:
+    linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(192, 132, 252, 0.08)),
+    var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 28px 90px rgba(2, 6, 23, 0.72);
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(220px, 0.82fr) minmax(260px, 1fr);
+  max-height: min(88vh, 760px);
+  max-width: 880px;
+  overflow: auto;
+  padding: 18px;
+  position: relative;
+  width: min(100%, 880px);
+}
+
+.close-button {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 950;
+  height: 34px;
+  justify-content: center;
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 34px;
+  z-index: 2;
+}
+
+.media {
+  background: #111827;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  min-height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.nft-media {
+  border-color: rgba(250, 204, 21, 0.72);
+  box-shadow: var(--nft-shadow);
+}
+
+.media img {
+  display: block;
+  height: 100%;
+  min-height: 430px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.nft-badge {
+  background: linear-gradient(135deg, var(--nft-glow), var(--nft-glow-2));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  box-shadow: 0 0 26px rgba(192, 132, 252, 0.58);
+  color: #111827;
+  font-size: 0.8rem;
+  font-weight: 950;
+  left: 12px;
+  letter-spacing: 0.08em;
+  padding: 7px 10px;
+  position: absolute;
+  top: 12px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 4px 4px;
+}
+
+.title-row {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: var(--accent-2);
+  font-size: 0.75rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+h2 {
+  color: var(--text);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1;
+  margin: 8px 0;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.state {
+  background: rgba(148, 163, 184, 0.13);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 999px;
+  color: #cbd5e1;
+  flex: 0 0 auto;
+  font-size: 0.76rem;
+  font-weight: 950;
+  padding: 8px 10px;
+}
+
+.nft-state {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.42);
+  color: #fde68a;
+}
+
+.meta-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.meta-grid div,
+.plain-panel,
+.token-panel {
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.meta-grid span,
+.token-panel span {
+  color: var(--muted);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.meta-grid strong,
+.plain-panel strong {
+  color: var(--text);
+}
+
+.token-panel {
+  border-color: rgba(192, 132, 252, 0.34);
+}
+
+.token-panel code {
+  color: #fef3c7;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .modal {
+    grid-template-columns: 1fr;
+  }
+
+  .media img {
+    min-height: 320px;
+  }
+
+  .title-row {
+    flex-direction: column;
+  }
+}

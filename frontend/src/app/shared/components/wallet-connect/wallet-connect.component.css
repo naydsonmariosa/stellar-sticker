@@ -1,0 +1,94 @@
+.wallet-connect {
+  background:
+    linear-gradient(135deg, rgba(192, 132, 252, 0.12), rgba(250, 204, 21, 0.06)),
+    rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  border-radius: 16px;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.wallet-connect.compact {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px 8px 6px 12px;
+}
+
+.wallet-connect.connected {
+  border-color: rgba(250, 204, 21, 0.44);
+  box-shadow: 0 0 22px rgba(192, 132, 252, 0.16);
+}
+
+.wallet-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.compact .wallet-copy {
+  max-width: 120px;
+}
+
+.wallet-copy span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.wallet-copy strong {
+  color: #fef3c7;
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.connect-button {
+  background: linear-gradient(135deg, var(--nft-glow), var(--nft-glow-2));
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  color: #111827;
+  cursor: pointer;
+  font-weight: 950;
+  min-height: 36px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
+.connected .connect-button {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(250, 204, 21, 0.42);
+  color: #fde68a;
+}
+
+.connect-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.64;
+}
+
+.wallet-feedback {
+  font-size: 0.78rem;
+  font-weight: 850;
+  grid-column: 1 / -1;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.wallet-feedback.success {
+  color: #bbf7d0;
+}
+
+.wallet-feedback.error {
+  color: #fecdd3;
+}
+
+@media (max-width: 860px) {
+  .wallet-connect.compact {
+    border-radius: 16px;
+    flex-wrap: wrap;
+  }
+}

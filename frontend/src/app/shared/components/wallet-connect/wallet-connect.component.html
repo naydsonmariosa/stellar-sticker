@@ -1,0 +1,24 @@
+<section class="wallet-connect" [class.compact]="compact" [class.connected]="isFreighterConnected()">
+  <div class="wallet-copy">
+    <span>{{ walletLabel() }}</span>
+    <strong [title]="user.walletPublicKey">{{ shortPublicKey(user.walletPublicKey) }}</strong>
+  </div>
+
+  <button class="connect-button" type="button" (click)="connectFreighter()" [disabled]="isConnecting">
+    @if (isConnecting) {
+      Conectando...
+    } @else if (isFreighterConnected()) {
+      Trocar Freighter
+    } @else {
+      Conectar Freighter
+    }
+  </button>
+
+  @if (successMessage()) {
+    <p class="wallet-feedback success">{{ successMessage() }}</p>
+  }
+
+  @if (errorMessage()) {
+    <p class="wallet-feedback error">{{ errorMessage() }}</p>
+  }
+</section>

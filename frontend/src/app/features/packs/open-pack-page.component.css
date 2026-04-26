@@ -1,0 +1,205 @@
+.pack-area {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr;
+}
+
+.pack-card {
+  background:
+    radial-gradient(circle at 50% 18%, rgba(250, 204, 21, 0.22), transparent 24%),
+    linear-gradient(155deg, rgba(34, 197, 94, 0.2), rgba(56, 189, 248, 0.09)),
+    var(--surface-strong);
+  border: 1px solid rgba(34, 197, 94, 0.34);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  min-height: 430px;
+  overflow: hidden;
+  padding: 22px;
+  position: relative;
+}
+
+.pack-card.opening {
+  animation: packPulse 700ms ease-in-out infinite alternate;
+}
+
+.pack-top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.pack-top span,
+.pack-top strong {
+  color: #bbf7d0;
+  font-size: 0.78rem;
+  font-weight: 950;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pack-art {
+  align-items: center;
+  aspect-ratio: 4 / 5;
+  background:
+    linear-gradient(90deg, transparent 48%, rgba(255, 255, 255, 0.16) 49% 51%, transparent 52%),
+    repeating-linear-gradient(90deg, rgba(34, 197, 94, 0.18) 0 22px, rgba(15, 23, 42, 0.14) 22px 44px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  display: grid;
+  margin: 24px auto 18px;
+  max-width: 230px;
+  overflow: hidden;
+  place-items: center;
+  position: relative;
+}
+
+.crest {
+  align-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: 50%;
+  color: #020617;
+  display: grid;
+  font-size: 2rem;
+  font-weight: 950;
+  height: 94px;
+  place-items: center;
+  width: 94px;
+  z-index: 1;
+}
+
+.field-lines {
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  height: 160px;
+  position: absolute;
+  width: 160px;
+}
+
+.pack-card h2 {
+  color: var(--text);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  margin: 0 0 10px;
+}
+
+.pack-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+.reveal-board {
+  min-height: 320px;
+}
+
+.opening-loader {
+  align-items: center;
+  background: rgba(30, 41, 59, 0.62);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  text-align: center;
+}
+
+.opening-loader span {
+  animation: loaderPulse 800ms ease-in-out infinite;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-radius: 18px;
+  display: block;
+  height: 112px;
+  transform: rotate(-6deg);
+  width: 82px;
+}
+
+.opening-loader p {
+  color: var(--muted);
+  font-weight: 800;
+  margin: 14px 0 0;
+}
+
+.reveal-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.flip-card {
+  animation: flipIn 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.flip-card.highlight {
+  animation-name: flipIn, rarePulse;
+  animation-duration: 620ms, 820ms;
+  animation-delay: 0ms, 520ms;
+}
+
+.after-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+@media (min-width: 880px) {
+  .pack-area {
+    grid-template-columns: 340px 1fr;
+  }
+
+  .reveal-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .reveal-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@keyframes flipIn {
+  0% {
+    opacity: 0;
+    transform: rotateY(110deg) translateY(12px) scale(0.92);
+  }
+  62% {
+    transform: rotateY(-8deg) translateY(0) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0deg) translateY(0) scale(1);
+  }
+}
+
+@keyframes rarePulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(192, 132, 252, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(192, 132, 252, 0.48));
+  }
+}
+
+@keyframes packPulse {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(-3px) rotate(-0.6deg);
+  }
+}
+
+@keyframes loaderPulse {
+  0%,
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.07);
+  }
+}

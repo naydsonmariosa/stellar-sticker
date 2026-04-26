@@ -1,0 +1,60 @@
+<div class="modal-backdrop" (click)="closed.emit()">
+  <section class="modal" role="dialog" aria-modal="true" aria-label="Detalhes da figurinha" (click)="$event.stopPropagation()">
+    <button class="close-button" type="button" aria-label="Fechar" (click)="closed.emit()">x</button>
+
+    <div class="media" [class.nft-media]="sticker.isMinted">
+      <img [src]="player?.imageUrl || fallbackImage" [alt]="player?.name || 'Figurinha de jogador'" />
+      @if (sticker.isMinted) {
+        <span class="nft-badge">NFT</span>
+      }
+    </div>
+
+    <div class="details">
+      <div class="title-row">
+        <div>
+          <span class="eyebrow">{{ (player?.rarity || 'COMMON') | rarityLabel }}</span>
+          <h2>{{ player?.name || 'Jogador misterioso' }}</h2>
+          <p>{{ player?.team || 'Time a confirmar' }}</p>
+        </div>
+        <span class="state" [class.nft-state]="sticker.isMinted">{{ statusLabel }}</span>
+      </div>
+
+      <div class="meta-grid">
+        <div>
+          <span>Status</span>
+          <strong>{{ sticker.status | statusLabel }}</strong>
+        </div>
+        <div>
+          <span>Álbum</span>
+          <strong>{{ sticker.isInAlbum ? 'Colada' : 'Disponível' }}</strong>
+        </div>
+      </div>
+
+      @if (sticker.isMinted) {
+        <div class="token-panel">
+          <span>Token Stellar</span>
+          <code [title]="sticker.tokenId || ''">{{ shortTokenId }}</code>
+        </div>
+
+        <a class="btn primary" [href]="explorerUrl" target="_blank" rel="noreferrer">Ver na blockchain</a>
+      } @else {
+        <div class="plain-panel">
+          <strong>Colecionável comum</strong>
+          <p>Registre na Stellar para transformar esta figurinha em um colecionável negociável.</p>
+        </div>
+
+        @if (sticker.isInAlbum) {
+          <p class="feedback error">Figurinhas coladas no álbum não podem ser registradas como NFT.</p>
+        } @else {
+          <button class="btn primary" type="button" (click)="mint()" [disabled]="isMinting">
+            {{ isMinting ? 'Registrando...' : 'Transformar em colecionável negociável' }}
+          </button>
+        }
+      }
+
+      @if (errorMessage) {
+        <p class="feedback error">{{ errorMessage }}</p>
+      }
+    </div>
+  </section>
+</div>

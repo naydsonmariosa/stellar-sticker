@@ -1,0 +1,120 @@
+<app-page-header
+  title="Minhas figurinhas"
+  subtitle="Veja suas figurinhas, acompanhe repetidas e cole no álbum quando o jogador ainda estiver faltando."
+/>
+
+<div class="page-enter">
+@if (!currentUser()) {
+  <section class="empty-state">
+    <h2>Crie um usuário demo primeiro</h2>
+    <p>Sua lista de figurinhas aparecerá aqui depois que você abrir pacotes.</p>
+    <a class="btn primary" routerLink="/create-user">Criar usuário demo</a>
+  </section>
+} @else if (isLoading) {
+  <p class="loading">Carregando figurinhas...</p>
+  <div class="skeleton-grid">
+    @for (slot of [1, 2, 3, 4, 5, 6]; track slot) {
+      <div class="skeleton-card"></div>
+    }
+  </div>
+} @else {
+  @if (errorMessage) {
+    <p class="feedback error">{{ errorMessage }}</p>
+  }
+  @if (successMessage) {
+    <p class="feedback success">{{ successMessage }}</p>
+  }
+
+  <section class="inventory-toolbar" aria-label="Filtros de figurinhas">
+    <button type="button" [class.active]="selectedFilter() === 'ALL'" (click)="setFilter('ALL')">Todos {{ stickers().length }}</button>
+    <button type="button" [class.active]="selectedFilter() === 'NFT'" (click)="setFilter('NFT')">NFTs {{ nftCount() }}</button>
+    <button type="button" [class.active]="selectedFilter() === 'COMMON'" (click)="setFilter('COMMON')">Comuns {{ commonCount() }}</button>
+  </section>
+
+  <section class="inventory">
+    @for (group of groups(); track group.player?.id || group.stickers[0].playerId) {
+      <div class="group" [class.missing]="!isInAlbum(group.stickers[0].playerId)" [class.has-nft]="group.hasMinted">
+        <div class="group-header">
+          <div>
+            <h2>{{ group.player?.name || 'Jogador misterioso' }}</h2>
+            <p>{{ group.player?.team || 'Time a confirmar' }}</p>
+          </div>
+          <div class="group-badges">
+            @if (group.hasMinted) {
+              <span class="nft-group-badge">NFT</span>
+            }
+            @if (!isInAlbum(group.stickers[0].playerId)) {
+              <span class="missing-badge">Falta no álbum</span>
+            }
+            <span class="count-badge">x{{ group.stickers.length }}</span>
+          </div>
+        </div>
+
+        <div class="cards">
+          @for (sticker of group.stickers; track sticker.id) {
+            <app-sticker-card
+              [sticker]="sticker"
+              [player]="group.player"
+              [showActions]="true"
+              [highlightMintSuccess]="mintedSuccessStickerId === sticker.id"
+              [selectable]="true"
+              (cardSelected)="openSticker($event)"
+            >
+              @if (sticker.isMinted) {
+                <div class="minted-panel">
+                  <span>NFT mintado</span>
+                  <code>{{ sticker.tokenId }}</code>
+                </div>
+              } @else {
+                <button
+                  class="btn small secondary"
+                  type="button"
+                  (click)="mintSticker(sticker)"
+                  [disabled]="sticker.isInAlbum || mintingStickerId === sticker.id"
+                >
+                  @if (sticker.isInAlbum) {
+                    Colada no álbum
+                  } @else {
+                    {{ mintingStickerId === sticker.id ? 'Mintando...' : 'Mintar NFT' }}
+                  }
+                </button>
+              }
+
+              <button
+                class="btn small primary"
+                type="button"
+                (click)="addToAlbum(sticker)"
+                [disabled]="isInAlbum(sticker.playerId) || savingStickerId === sticker.id || mintingStickerId === sticker.id"
+              >
+                @if (isInAlbum(sticker.playerId)) {
+                  No álbum
+                } @else {
+                  {{ savingStickerId === sticker.id ? 'Colando...' : 'Colar no álbum' }}
+                }
+              </button>
+            </app-sticker-card>
+          }
+        </div>
+      </div>
+    } @empty {
+      <section class="empty-state">
+        <h2>Nenhuma figurinha encontrada</h2>
+        <p>Abra um pacote ou ajuste o filtro para ver sua coleção completa.</p>
+        <a class="btn primary" routerLink="/packs/open">Abrir pacote</a>
+      </section>
+    }
+  </section>
+}
+</div>
+
+@if (selectedSticker(); as sticker) {
+  <app-sticker-detail
+    [sticker]="sticker"
+    [player]="playerFor(sticker)"
+    [ownerPublicKey]="currentUser()?.walletPublicKey || ''"
+    [isMinting]="mintingStickerId === sticker.id"
+    [errorMessage]="modalErrorMessage"
+    (closed)="closeSticker()"
+    (mintRequested)="mintSticker($event)"
+  />
+}

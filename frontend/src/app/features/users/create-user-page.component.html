@@ -1,0 +1,47 @@
+<app-page-header
+  title="Criar usuário demo"
+  subtitle="Use um nome e e-mail para começar a colecionar. A carteira fica nos bastidores e nenhuma chave secreta é exibida."
+/>
+
+<section class="form-card">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      Nome
+      <input type="text" formControlName="name" placeholder="Ex: Marta Silva" autocomplete="name" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <span>Informe um nome com pelo menos 2 caracteres.</span>
+      }
+    </label>
+
+    <label>
+      E-mail
+      <input type="email" formControlName="email" placeholder="voce@email.com" autocomplete="email" />
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <span>Informe um e-mail válido.</span>
+      }
+    </label>
+
+    @if (errorMessage) {
+      <p class="feedback error">{{ errorMessage }}</p>
+    }
+
+    @if (successMessage) {
+      <p class="feedback success">{{ successMessage }}</p>
+    }
+
+    <div class="actions">
+      <button class="btn primary" type="submit" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Criando...' : 'Criar usuário demo' }}
+      </button>
+      <a class="btn secondary" routerLink="/">Voltar</a>
+    </div>
+  </form>
+</section>
+
+@if (currentUser(); as user) {
+  <section class="wallet-panel">
+    <h2>Usar sua própria carteira</h2>
+    <p>Você pode manter a carteira criada pelo app ou conectar uma Freighter na rede TESTNET.</p>
+    <app-wallet-connect [user]="user" />
+  </section>
+}

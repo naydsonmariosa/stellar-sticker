@@ -1,0 +1,68 @@
+<app-page-header
+  title="Álbum"
+  subtitle="Cada espaço representa um jogador. Repetidas ajudam na coleção, mas só uma figurinha de cada jogador preenche o álbum."
+/>
+
+<div class="page-enter">
+@if (!currentUser()) {
+  <section class="empty-state">
+    <h2>Crie um usuário demo primeiro</h2>
+    <p>Depois disso você poderá abrir pacotes e preencher seu álbum.</p>
+    <a class="btn primary" routerLink="/create-user">Criar usuário demo</a>
+  </section>
+} @else if (isLoading) {
+  <p class="loading">Carregando álbum...</p>
+  <div class="skeleton-grid">
+    @for (slot of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track slot) {
+      <div class="skeleton-card"></div>
+    }
+  </div>
+} @else if (errorMessage) {
+  <p class="feedback error">{{ errorMessage }}</p>
+} @else {
+  <section class="progress-panel">
+    <div>
+      <span class="label">Progresso do álbum</span>
+      <strong>{{ collectedCount() }} / {{ totalCount() }}</strong>
+    </div>
+    <div class="progress-bar" aria-label="Progresso do álbum">
+      <span [style.width.%]="progressPercent()"></span>
+    </div>
+    <p class="percent">{{ progressPercent() }}%</p>
+  </section>
+
+  <section class="album-grid">
+    @for (player of players(); track player.id) {
+      @if (isCollected(player.id)) {
+        <article
+          class="album-slot filled"
+          [class.nft-filled]="isNftCollected(player.id)"
+          [class.rarity-common]="player.rarity === 'COMMON'"
+          [class.rarity-rare]="player.rarity === 'RARE'"
+          [class.rarity-epic]="player.rarity === 'EPIC'"
+        >
+          <img [src]="player.imageUrl" [alt]="player.name" />
+          @if (isNftCollected(player.id)) {
+            <span class="album-nft-badge">NFT</span>
+            <span
+              class="album-lock"
+              title="Esta figurinha faz parte do seu álbum e não pode ser negociada"
+              aria-label="Esta figurinha faz parte do seu álbum e não pode ser negociada"
+              >🔒</span
+            >
+          }
+          <div class="album-slot-content">
+            <span>Colada</span>
+            <h3>{{ player.name }}</h3>
+            <p>{{ player.team }}</p>
+          </div>
+        </article>
+      } @else {
+        <app-empty-album-slot [player]="player" />
+      }
+    } @empty {
+      <p class="loading">Nenhum jogador cadastrado ainda.</p>
+    }
+  </section>
+}
+</div>

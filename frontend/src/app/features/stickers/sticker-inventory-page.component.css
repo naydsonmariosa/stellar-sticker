@@ -1,0 +1,159 @@
+.inventory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.inventory-toolbar button {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 900;
+  min-height: 40px;
+  padding: 8px 14px;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.inventory-toolbar button:hover,
+.inventory-toolbar button.active {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.42);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.inventory {
+  display: grid;
+  gap: 18px;
+}
+
+.group {
+  animation: fadeIn 420ms ease both;
+  background:
+    linear-gradient(135deg, rgba(148, 163, 184, 0.06), transparent),
+    rgba(30, 41, 59, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+}
+
+.group.missing {
+  border-color: rgba(34, 197, 94, 0.42);
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.09);
+}
+
+.group.has-nft {
+  border-color: rgba(250, 204, 21, 0.48);
+  box-shadow: var(--nft-shadow), var(--shadow);
+}
+
+.group-header {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.group-header h2 {
+  color: var(--text);
+  font-size: 1.12rem;
+  margin: 0 0 4px;
+}
+
+.group-header p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.group-badges {
+  align-items: end;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.count-badge,
+.missing-badge,
+.nft-group-badge {
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 950;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.count-badge {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+}
+
+.missing-badge {
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  color: #bbf7d0;
+}
+
+.nft-group-badge {
+  background: linear-gradient(135deg, rgba(192, 132, 252, 0.24), rgba(250, 204, 21, 0.2));
+  border: 1px solid rgba(250, 204, 21, 0.42);
+  color: #fde68a;
+}
+
+.cards {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.minted-panel {
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  border-radius: 10px;
+  color: #dbeafe;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 9px;
+}
+
+.minted-panel span {
+  color: #bae6fd;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.minted-panel code {
+  color: #f8fafc;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 760px) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .group-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .group-badges {
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

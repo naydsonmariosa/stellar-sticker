@@ -1,0 +1,24 @@
+<section class="hero">
+  <div class="copy">
+    <p class="eyebrow">Álbum digital de futebol</p>
+    <h1>Nu Sticker</h1>
+    <p class="lead">
+      Abra pacotes, revele figurinhas e complete seu álbum de jogadores em uma experiência simples,
+      visual e focada na coleção.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" routerLink="/create-user">Criar usuário demo</a>
+      <a class="btn secondary" routerLink="/album">Ver álbum</a>
+      <a class="btn secondary" routerLink="/packs/open">Abrir pacote</a>
+    </div>
+  </div>
+
+  <div class="album-preview" aria-label="Prévia do álbum">
+    @for (slot of [1, 2, 3, 4, 5, 6]; track slot) {
+      <div class="preview-card" [class.filled]="slot <= 3">
+        <span>{{ slot <= 3 ? '★' : '?' }}</span>
+      </div>
+    }
+  </div>
+</section>
